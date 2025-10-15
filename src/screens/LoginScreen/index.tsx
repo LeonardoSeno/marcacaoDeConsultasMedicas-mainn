@@ -73,4 +73,18 @@ const LoginScreen: React.FC = () => {
   );
 };
 
+{isLoading && <ActivityIndicator size="large" color={theme.colors.primary} />}
+
+{error && (
+  <Text style={{ color: theme.colors.error, marginTop: 10 }}>
+    {error}
+  </Text>
+)}
+
+{success && (
+  <Text style={{ color: theme.colors.success, marginTop: 10 }}>
+    Login realizado com sucesso!
+  </Text>
+)}
+
 export default LoginScreen;

@@ -1,40 +1,17 @@
-export default {
-   colors: {
-      primary: '#4A90E2',
-      secondary: '#6C757D',
-      background: '#F8F9FA',
-      text: '#212529',
-      error: '#DC3545',
-      success: '#28A745',
-      warning: '#FFC107',
-      white: '#FFFFFF',
-      border: '#DEE2E6',
-      surface() {
-
-      }
-   },
-   typography: {
-      title: {
-         fontSize: 24,
-         fontWeight: 'bold',
-      },
-      subtitle: {
-         fontSize: 18,
-         fontWeight: '600',
-      },
-      body: {
-         fontSize: 16,
-         fontWeight: 'normal',
-      },
-      caption: {
-         fontSize: 14,
-         fontWeight: 'normal',
-      },
-   },
-   spacing: {
-      small: 8,
-      medium: 16,
-      large: 24,
-      xlarge: 32,
-   },
+export const theme = {
+colors: {
+    primary: '#1E9D92',     // verde principal (saúde)
+    secondary: '#A6E3E9',   // azul claro
+    background: '#F5F5F5',  // fundo neutro
+    text: '#333333',        // texto principal
+    success: '#4CAF50',     // verde sucesso
+    error: '#E53935',       // vermelho erro
+    warning: '#FFC107',     // amarelo alerta
+  }
+  fonts: {
+    regular: 'Roboto-Regular',
+    medium: 'Roboto-Medium',
+    bold: 'Roboto-Bold',
+  },
 };
+export type ThemeType = typeof theme;

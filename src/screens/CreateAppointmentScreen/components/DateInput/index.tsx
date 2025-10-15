@@ -1,20 +1,25 @@
 import React from 'react';
-import { Input } from 'react-native-elements';
-import { StyledInput } from './styles';
+import { Calendar } from 'react-native-calendars';
+import { theme } from '../../../styles/theme';
 
-interface DateInputProps {
-  value: string;
-  onChangeText: (text: string) => void;
+interface Props {
+  selectedDate: string;
+  onSelectDate: (date: string) => void;
 }
 
-const DateInput: React.FC<DateInputProps> = ({ value, onChangeText }) => (
-  <Input
-    placeholder="Data (DD/MM/AAAA)"
-    value={value}
-    onChangeText={onChangeText}
-    containerStyle={StyledInput.container}
-    keyboardType="numeric"
-  />
-);
+export function DateInput({ selectedDate, onSelectDate }: Props) {
+  return (
+    <Calendar
+      onDayPress={(day) => onSelectDate(day.dateString)}
+      markedDates={{
+        [selectedDate]: { selected: true, selectedColor: theme.colors.primary },
+      }}
+      theme={{
+        selectedDayBackgroundColor: theme.colors.primary,
+        todayTextColor: theme.colors.secondary,
+        arrowColor: theme.colors.primary,
+      }}
+    />
+  );
+}
 
-export default DateInput;
